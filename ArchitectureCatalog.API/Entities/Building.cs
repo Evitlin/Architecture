@@ -18,6 +18,8 @@ namespace ArchitectureCatalog.API.Entities
 
         public int ArchitecturalStyleId { get; set; }
 
+        public string? ImageUrl { get; set; }
+
         public ArchitecturalStyle ArchitecturalStyle { get; set; } = null!;
 
         public ICollection<Comment> Comments { get; set; } = new List<Comment>();

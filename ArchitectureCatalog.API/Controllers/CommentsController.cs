@@ -25,9 +25,10 @@ public class CommentsController : ControllerBase
     public async Task<ActionResult<PagedResult<CommentDto>>> GetAll(
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10,
-        [FromQuery] int? buildingId = null)
+        [FromQuery] int? buildingId = null,
+        [FromQuery] int? userId = null)
     {
-        var result = await _service.GetAllAsync(page, pageSize, buildingId);
+        var result = await _service.GetAllAsync(page, pageSize, buildingId, userId);
 
         foreach (var item in result.Items)
         {
@@ -41,7 +42,36 @@ public class CommentsController : ControllerBase
             result.Page,
             result.PageSize,
             result.TotalPages,
-            new { buildingId });
+            new { buildingId, userId });
+
+        return Ok(result);
+    }
+
+    [Authorize]
+    [HttpGet("mine")]
+    public async Task<ActionResult<PagedResult<CommentDto>>> GetMine(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10)
+    {
+        if (!TryGetUserId(out var userId))
+        {
+            return Unauthorized();
+        }
+
+        var result = await _service.GetAllAsync(page, pageSize, buildingId: null, userId);
+
+        foreach (var item in result.Items)
+        {
+            item.Links = HateoasLinks.ForComment(Url, item.Id, item.BuildingId);
+        }
+
+        result.Links = HateoasLinks.ForPagedCollection(
+            Url,
+            nameof(GetMine),
+            "MyComments",
+            result.Page,
+            result.PageSize,
+            result.TotalPages);
 
         return Ok(result);
     }

@@ -8,7 +8,9 @@ public interface IBuildingRepository
         int page,
         int pageSize,
         string? city,
-        int? architecturalStyleId);
+        int? architecturalStyleId,
+        int? yearFrom,
+        int? yearTo);
     Task<Building?> GetByIdAsync(int id);
     Task<Building> CreateAsync(Building building);
     Task<bool> UpdateAsync(Building building);

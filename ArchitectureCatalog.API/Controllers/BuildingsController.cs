@@ -25,9 +25,11 @@ public class BuildingsController : ControllerBase
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10,
         [FromQuery] string? city = null,
-        [FromQuery] int? architecturalStyleId = null)
+        [FromQuery] int? architecturalStyleId = null,
+        [FromQuery] int? yearFrom = null,
+        [FromQuery] int? yearTo = null)
     {
-        var result = await _service.GetAllAsync(page, pageSize, city, architecturalStyleId);
+        var result = await _service.GetAllAsync(page, pageSize, city, architecturalStyleId, yearFrom, yearTo);
 
         foreach (var item in result.Items)
         {
@@ -41,7 +43,7 @@ public class BuildingsController : ControllerBase
             result.Page,
             result.PageSize,
             result.TotalPages,
-            new { city, architecturalStyleId });
+            new { city, architecturalStyleId, yearFrom, yearTo });
 
         return Ok(result);
     }

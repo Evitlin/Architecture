@@ -26,4 +26,8 @@ public class CreateBuildingDto
 
     [Range(1, int.MaxValue)]
     public int ArchitecturalStyleId { get; set; }
+
+    [MaxLength(500)]
+    [Url]
+    public string? ImageUrl { get; set; }
 }

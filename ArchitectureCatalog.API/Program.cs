@@ -5,6 +5,7 @@ using ArchitectureCatalog.API.Services.ArchitecturalStyles;
 using ArchitectureCatalog.API.Services.Auth;
 using ArchitectureCatalog.API.Services.Buildings;
 using ArchitectureCatalog.API.Services.Comments;
+using ArchitectureCatalog.API.Services.Users;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using MySqlConnector;
@@ -30,6 +31,15 @@ builder.Services.AddScoped<IArchitecturalStyleService, ArchitecturalStyleService
 builder.Services.AddScoped<IBuildingService, BuildingService>();
 builder.Services.AddScoped<ICommentService, CommentService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUserService, UserService>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+        policy.AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowAnyOrigin());
+});
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -66,6 +76,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors();
 
 app.UseAuthentication();
 app.UseAuthorization();

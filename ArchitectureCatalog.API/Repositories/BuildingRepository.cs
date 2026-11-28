@@ -18,7 +18,9 @@ public class BuildingRepository : IBuildingRepository
         int page,
         int pageSize,
         string? city,
-        int? architecturalStyleId)
+        int? architecturalStyleId,
+        int? yearFrom,
+        int? yearTo)
     {
         var where = new StringBuilder();
         var parameters = new DynamicParameters();
@@ -36,6 +38,20 @@ public class BuildingRepository : IBuildingRepository
             parameters.Add("ArchitecturalStyleId", architecturalStyleId.Value);
         }
 
+        if (yearFrom.HasValue)
+        {
+            where.Append(where.Length == 0 ? " WHERE " : " AND ");
+            where.Append("year_built >= @YearFrom");
+            parameters.Add("YearFrom", yearFrom.Value);
+        }
+
+        if (yearTo.HasValue)
+        {
+            where.Append(where.Length == 0 ? " WHERE " : " AND ");
+            where.Append("year_built <= @YearTo");
+            parameters.Add("YearTo", yearTo.Value);
+        }
+
         var countSql = $"SELECT COUNT(*) FROM buildings{where}";
         var dataSql = $"""
             SELECT
@@ -46,7 +62,8 @@ public class BuildingRepository : IBuildingRepository
                 description AS Description,
                 architect AS Architect,
                 year_built AS YearBuilt,
-                architectural_style_id AS ArchitecturalStyleId
+                architectural_style_id AS ArchitecturalStyleId,
+                image_url AS ImageUrl
             FROM buildings
             {where}
             ORDER BY id
@@ -75,7 +92,8 @@ public class BuildingRepository : IBuildingRepository
                 description AS Description,
                 architect AS Architect,
                 year_built AS YearBuilt,
-                architectural_style_id AS ArchitecturalStyleId
+                architectural_style_id AS ArchitecturalStyleId,
+                image_url AS ImageUrl
             FROM buildings
             WHERE id = @Id
             """;
@@ -88,9 +106,9 @@ public class BuildingRepository : IBuildingRepository
     {
         const string sql = """
             INSERT INTO buildings
-                (name, address, city, description, architect, year_built, architectural_style_id)
+                (name, address, city, description, architect, year_built, architectural_style_id, image_url)
             VALUES
-                (@Name, @Address, @City, @Description, @Architect, @YearBuilt, @ArchitecturalStyleId);
+                (@Name, @Address, @City, @Description, @Architect, @YearBuilt, @ArchitecturalStyleId, @ImageUrl);
             SELECT LAST_INSERT_ID();
             """;
 
@@ -111,7 +129,8 @@ public class BuildingRepository : IBuildingRepository
                 description = @Description,
                 architect = @Architect,
                 year_built = @YearBuilt,
-                architectural_style_id = @ArchitecturalStyleId
+                architectural_style_id = @ArchitecturalStyleId,
+                image_url = @ImageUrl
             WHERE id = @Id
             """;
 

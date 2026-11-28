@@ -27,7 +27,9 @@ public class BuildingService : IBuildingService
         int page,
         int pageSize,
         string? city,
-        int? architecturalStyleId)
+        int? architecturalStyleId,
+        int? yearFrom,
+        int? yearTo)
     {
         (page, pageSize) = PagedResult<BuildingDto>.Normalize(page, pageSize);
 
@@ -35,7 +37,9 @@ public class BuildingService : IBuildingService
             page,
             pageSize,
             city,
-            architecturalStyleId);
+            architecturalStyleId,
+            yearFrom,
+            yearTo);
 
         var dtos = items.Select(MapToDto).ToList();
         return PagedResult<BuildingDto>.Create(dtos, page, pageSize, totalItems);
@@ -78,6 +82,7 @@ public class BuildingService : IBuildingService
             {
                 Id = comment.Id,
                 Content = comment.Content,
+                Rating = comment.Rating,
                 CreatedAt = comment.CreatedAt,
                 BuildingId = comment.BuildingId,
                 UserId = comment.UserId
@@ -101,7 +106,8 @@ public class BuildingService : IBuildingService
             Description = dto.Description,
             Architect = dto.Architect,
             YearBuilt = dto.YearBuilt,
-            ArchitecturalStyleId = dto.ArchitecturalStyleId
+            ArchitecturalStyleId = dto.ArchitecturalStyleId,
+            ImageUrl = dto.ImageUrl
         };
 
         var created = await _buildingRepository.CreateAsync(building);
@@ -129,6 +135,7 @@ public class BuildingService : IBuildingService
         existing.Architect = dto.Architect;
         existing.YearBuilt = dto.YearBuilt;
         existing.ArchitecturalStyleId = dto.ArchitecturalStyleId;
+        existing.ImageUrl = dto.ImageUrl;
 
         return await _buildingRepository.UpdateAsync(existing);
     }
@@ -160,7 +167,8 @@ public class BuildingService : IBuildingService
             Description = building.Description,
             Architect = building.Architect,
             YearBuilt = building.YearBuilt,
-            ArchitecturalStyleId = building.ArchitecturalStyleId
+            ArchitecturalStyleId = building.ArchitecturalStyleId,
+            ImageUrl = building.ImageUrl
         };
     }
 }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="007-add-building-image-url" author="evigai">
+        <addColumn tableName="buildings">
+            <column name="image_url" type="VARCHAR(500)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="008-seed-building-image-urls" author="evigai">
+        <comment>Stable public placeholder images per building id (replace later with real photo URLs).</comment>
+        <sql>
+            UPDATE buildings
+            SET image_url = CONCAT('https://picsum.photos/seed/arch-building-', id, '/800/600')
+            WHERE image_url IS NULL;
+        </sql>
+    </changeSet>
+</databaseChangeLog>

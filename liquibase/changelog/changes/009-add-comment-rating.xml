@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="009-add-comment-rating" author="evigai">
+        <addColumn tableName="comments">
+            <column name="rating" type="INT" defaultValueNumeric="5">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <sql>
+            UPDATE comments
+            SET rating = CASE
+                WHEN MOD(id, 5) = 0 THEN 5
+                ELSE MOD(id, 5)
+            END;
+        </sql>
+    </changeSet>
+</databaseChangeLog>

@@ -24,11 +24,11 @@ public class CommentService : ICommentService
         _userRepository = userRepository;
     }
 
-    public async Task<PagedResult<CommentDto>> GetAllAsync(int page, int pageSize, int? buildingId)
+    public async Task<PagedResult<CommentDto>> GetAllAsync(int page, int pageSize, int? buildingId, int? userId)
     {
         (page, pageSize) = PagedResult<CommentDto>.Normalize(page, pageSize);
 
-        var (items, totalItems) = await _commentRepository.GetPagedAsync(page, pageSize, buildingId);
+        var (items, totalItems) = await _commentRepository.GetPagedAsync(page, pageSize, buildingId, userId);
         var dtos = items.Select(MapToDto).ToList();
 
         return PagedResult<CommentDto>.Create(dtos, page, pageSize, totalItems);
@@ -75,6 +75,7 @@ public class CommentService : ICommentService
         var comment = new Comment
         {
             Content = dto.Content,
+            Rating = dto.Rating,
             BuildingId = dto.BuildingId,
             UserId = userId,
             CreatedAt = DateTime.UtcNow
@@ -98,6 +99,7 @@ public class CommentService : ICommentService
         }
 
         existing.Content = dto.Content;
+        existing.Rating = dto.Rating;
 
         return await _commentRepository.UpdateAsync(existing);
     }
@@ -124,6 +126,7 @@ public class CommentService : ICommentService
         {
             Id = comment.Id,
             Content = comment.Content,
+            Rating = comment.Rating,
             CreatedAt = comment.CreatedAt,
             BuildingId = comment.BuildingId,
             UserId = comment.UserId

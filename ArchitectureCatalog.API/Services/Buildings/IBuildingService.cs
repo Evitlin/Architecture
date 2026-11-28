@@ -5,7 +5,13 @@ namespace ArchitectureCatalog.API.Services.Buildings;
 
 public interface IBuildingService
 {
-    Task<PagedResult<BuildingDto>> GetAllAsync(int page, int pageSize, string? city, int? architecturalStyleId);
+    Task<PagedResult<BuildingDto>> GetAllAsync(
+        int page,
+        int pageSize,
+        string? city,
+        int? architecturalStyleId,
+        int? yearFrom,
+        int? yearTo);
     Task<BuildingDto?> GetByIdAsync(int id);
     Task<BuildingDetailsDto?> GetDetailsAsync(int id);
     Task<BuildingDto?> CreateAsync(CreateBuildingDto dto);

@@ -58,6 +58,35 @@ public class UserRepository : IUserRepository
         return user;
     }
 
+    public async Task<IReadOnlyList<User>> GetAllAsync()
+    {
+        const string sql = """
+            SELECT
+                id AS Id,
+                username AS Username,
+                password_hash AS PasswordHash,
+                role AS Role
+            FROM users
+            ORDER BY id
+            """;
+
+        await EnsureOpenAsync();
+        var users = await _connection.QueryAsync<User>(sql);
+        return users.ToList();
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        const string sql = """
+            DELETE FROM users
+            WHERE id = @Id
+            """;
+
+        await EnsureOpenAsync();
+        var rowsAffected = await _connection.ExecuteAsync(sql, new { Id = id });
+        return rowsAffected > 0;
+    }
+
     private async Task EnsureOpenAsync()
     {
         if (_connection.State != System.Data.ConnectionState.Open)

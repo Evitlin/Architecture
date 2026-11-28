@@ -17,7 +17,8 @@ public class CommentRepository : ICommentRepository
     public async Task<(IReadOnlyList<Comment> Items, int TotalItems)> GetPagedAsync(
         int page,
         int pageSize,
-        int? buildingId)
+        int? buildingId,
+        int? userId)
     {
         var where = new StringBuilder();
         var parameters = new DynamicParameters();
@@ -28,11 +29,19 @@ public class CommentRepository : ICommentRepository
             parameters.Add("BuildingId", buildingId.Value);
         }
 
+        if (userId.HasValue)
+        {
+            where.Append(where.Length == 0 ? " WHERE " : " AND ");
+            where.Append("user_id = @UserId");
+            parameters.Add("UserId", userId.Value);
+        }
+
         var countSql = $"SELECT COUNT(*) FROM comments{where}";
         var dataSql = $"""
             SELECT
                 id AS Id,
                 content AS Content,
+                rating AS Rating,
                 created_at AS CreatedAt,
                 building_id AS BuildingId,
                 user_id AS UserId
@@ -59,6 +68,7 @@ public class CommentRepository : ICommentRepository
             SELECT
                 id AS Id,
                 content AS Content,
+                rating AS Rating,
                 created_at AS CreatedAt,
                 building_id AS BuildingId,
                 user_id AS UserId
@@ -78,6 +88,7 @@ public class CommentRepository : ICommentRepository
             SELECT
                 id AS Id,
                 content AS Content,
+                rating AS Rating,
                 created_at AS CreatedAt,
                 building_id AS BuildingId,
                 user_id AS UserId
@@ -92,8 +103,8 @@ public class CommentRepository : ICommentRepository
     public async Task<Comment> CreateAsync(Comment comment)
     {
         const string sql = """
-            INSERT INTO comments (content, created_at, building_id, user_id)
-            VALUES (@Content, @CreatedAt, @BuildingId, @UserId);
+            INSERT INTO comments (content, rating, created_at, building_id, user_id)
+            VALUES (@Content, @Rating, @CreatedAt, @BuildingId, @UserId);
             SELECT LAST_INSERT_ID();
             """;
 
@@ -109,6 +120,7 @@ public class CommentRepository : ICommentRepository
             UPDATE comments
             SET
                 content = @Content,
+                rating = @Rating,
                 created_at = @CreatedAt,
                 building_id = @BuildingId,
                 user_id = @UserId
@@ -130,6 +142,17 @@ public class CommentRepository : ICommentRepository
         await EnsureOpenAsync();
         var rowsAffected = await _connection.ExecuteAsync(sql, new { Id = id });
         return rowsAffected > 0;
+    }
+
+    public async Task<int> DeleteByUserIdAsync(int userId)
+    {
+        const string sql = """
+            DELETE FROM comments
+            WHERE user_id = @UserId
+            """;
+
+        await EnsureOpenAsync();
+        return await _connection.ExecuteAsync(sql, new { UserId = userId });
     }
 
     public async Task<bool> ExistsByBuildingIdAsync(int buildingId)
