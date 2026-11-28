@@ -9,6 +9,8 @@ namespace ArchitectureCatalog.API.Entities
         public int StartYear { get; set; }
         public int EndYear { get; set; }
 
+        public string? ImageUrl { get; set; }
+
         public ICollection<Building> Buildings { get; set; } = new List<Building>();
     }
 }

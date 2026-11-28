@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="010-add-style-image-url" author="evigai">
+        <addColumn tableName="architectural_styles">
+            <column name="image_url" type="VARCHAR(500)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+        <sql>
+            UPDATE architectural_styles
+            SET image_url = CONCAT('https://picsum.photos/seed/arch-style-', id, '/900/600')
+            WHERE image_url IS NULL;
+        </sql>
+    </changeSet>
+</databaseChangeLog>

@@ -13,4 +13,5 @@
     <include file="changes/006-create-refresh-tokens.xml" relativeToChangelogFile="true"/>
     <include file="changes/007-add-building-image-url.xml" relativeToChangelogFile="true"/>
     <include file="changes/009-add-comment-rating.xml" relativeToChangelogFile="true"/>
+    <include file="changes/010-add-style-image-url.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

@@ -76,7 +76,8 @@ public class BuildingService : IBuildingService
                 Name = style.Name,
                 Description = style.Description,
                 StartYear = style.StartYear,
-                EndYear = style.EndYear
+                EndYear = style.EndYear,
+                ImageUrl = style.ImageUrl
             },
             Comments = comments.Select(comment => new CommentDto
             {

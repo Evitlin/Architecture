@@ -23,7 +23,8 @@ public class ArchitecturalStyleRepository : IArchitecturalStyleRepository
                 name AS Name,
                 description AS Description,
                 start_year AS StartYear,
-                end_year AS EndYear
+                end_year AS EndYear,
+                image_url AS ImageUrl
             FROM architectural_styles
             ORDER BY id
             LIMIT @PageSize OFFSET @Offset
@@ -47,7 +48,8 @@ public class ArchitecturalStyleRepository : IArchitecturalStyleRepository
                 name AS Name,
                 description AS Description,
                 start_year AS StartYear,
-                end_year AS EndYear
+                end_year AS EndYear,
+                image_url AS ImageUrl
             FROM architectural_styles
             WHERE id = @Id
             """;
@@ -59,8 +61,8 @@ public class ArchitecturalStyleRepository : IArchitecturalStyleRepository
     public async Task<ArchitecturalStyle> CreateAsync(ArchitecturalStyle style)
     {
         const string sql = """
-            INSERT INTO architectural_styles (name, description, start_year, end_year)
-            VALUES (@Name, @Description, @StartYear, @EndYear);
+            INSERT INTO architectural_styles (name, description, start_year, end_year, image_url)
+            VALUES (@Name, @Description, @StartYear, @EndYear, @ImageUrl);
             SELECT LAST_INSERT_ID();
             """;
 
@@ -78,7 +80,8 @@ public class ArchitecturalStyleRepository : IArchitecturalStyleRepository
                 name = @Name,
                 description = @Description,
                 start_year = @StartYear,
-                end_year = @EndYear
+                end_year = @EndYear,
+                image_url = @ImageUrl
             WHERE id = @Id
             """;
 

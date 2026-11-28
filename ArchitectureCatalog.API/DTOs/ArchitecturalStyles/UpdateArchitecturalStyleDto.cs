@@ -15,6 +15,10 @@ public class UpdateArchitecturalStyleDto : IValidatableObject
     public int StartYear { get; set; }
     public int EndYear { get; set; }
 
+    [MaxLength(500)]
+    [Url]
+    public string? ImageUrl { get; set; }
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (StartYear > EndYear)

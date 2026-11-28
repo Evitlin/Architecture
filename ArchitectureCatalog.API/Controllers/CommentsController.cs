@@ -90,7 +90,7 @@ public class CommentsController : ControllerBase
         return Ok(comment);
     }
 
-    [Authorize]
+    [Authorize(Roles = Roles.User)]
     [HttpPost]
     public async Task<ActionResult<CommentDto>> Create([FromBody] CreateCommentDto dto)
     {

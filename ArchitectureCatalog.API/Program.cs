@@ -66,14 +66,11 @@ builder.Services.AddOpenApi(options =>
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+app.MapOpenApi();
+app.UseSwaggerUI(options =>
 {
-    app.MapOpenApi();
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/openapi/v1.json", "Architecture Catalog API");
-    });
-}
+    options.SwaggerEndpoint("/openapi/v1.json", "Architecture Catalog API");
+});
 
 app.UseHttpsRedirection();
 

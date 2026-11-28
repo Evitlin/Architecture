@@ -41,7 +41,8 @@ public class ArchitecturalStyleService : IArchitecturalStyleService
             Name = dto.Name,
             Description = dto.Description,
             StartYear = dto.StartYear,
-            EndYear = dto.EndYear
+            EndYear = dto.EndYear,
+            ImageUrl = dto.ImageUrl
         };
 
         var created = await _styleRepository.CreateAsync(style);
@@ -60,6 +61,7 @@ public class ArchitecturalStyleService : IArchitecturalStyleService
         existing.Description = dto.Description;
         existing.StartYear = dto.StartYear;
         existing.EndYear = dto.EndYear;
+        existing.ImageUrl = dto.ImageUrl;
 
         return await _styleRepository.UpdateAsync(existing);
     }
@@ -88,7 +90,8 @@ public class ArchitecturalStyleService : IArchitecturalStyleService
             Name = style.Name,
             Description = style.Description,
             StartYear = style.StartYear,
-            EndYear = style.EndYear
+            EndYear = style.EndYear,
+            ImageUrl = style.ImageUrl
         };
     }
 }
