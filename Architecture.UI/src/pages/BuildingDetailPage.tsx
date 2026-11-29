@@ -21,6 +21,7 @@ export function BuildingDetailPage() {
   const [editError, setEditError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<{ id: number; label: string } | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const load = async () => {
     if (!id) return;
@@ -36,6 +37,19 @@ export function BuildingDetailPage() {
   useEffect(() => {
     void load();
   }, [id]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [lightboxOpen]);
 
   const onCreate = async (e: FormEvent) => {
     e.preventDefault();
@@ -96,9 +110,40 @@ export function BuildingDetailPage() {
 
   return (
     <div className="detail-layout fade-in">
-      <div className="detail-hero">
+      <button
+        type="button"
+        className="detail-hero"
+        onClick={() => building.imageUrl && setLightboxOpen(true)}
+        disabled={!building.imageUrl}
+        aria-label="Atidaryti nuotrauką pilnu dydžiu"
+      >
         <img src={building.imageUrl ?? undefined} alt={building.name} />
-      </div>
+      </button>
+
+      {lightboxOpen && building.imageUrl ? (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={building.name}
+          onClick={() => setLightboxOpen(false)}
+        >
+          <button
+            type="button"
+            className="lightbox__close"
+            onClick={() => setLightboxOpen(false)}
+            aria-label="Uždaryti"
+          >
+            ×
+          </button>
+          <img
+            src={building.imageUrl}
+            alt={building.name}
+            className="lightbox__img"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      ) : null}
 
       <section className="detail-panel">
         <div className="meta">
@@ -152,13 +197,11 @@ export function BuildingDetailPage() {
               </p>
             )}
           </form>
-        ) : isAdmin ? (
-          <p className="card-sub">Administratorius komentarų nerašo — moderavimas Admin skiltyje.</p>
-        ) : (
+        ) : !isAuthenticated ? (
           <p>
             Norėdami komentuoti, <Link to="/login">prisijunkite</Link>.
           </p>
-        )}
+        ) : null}
 
         <div className="comments" style={{ marginTop: '1.25rem' }}>
           {comments.map((c) => {

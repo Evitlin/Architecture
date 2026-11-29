@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+      Pakeisk URL į savo nuotraukas (https://...).
+      Po pakeitimų paleisk: liquibase update
+      Jei Liquibase sakys, kad changeSet jau įvykdytas, pakeisk id į pvz. 012-update-image-urls-v2
+    -->
+    <changeSet id="012-update-image-urls" author="evigai">
+        <comment>Replace placeholder image URLs with real photo links (edit below).</comment>
+        <sql>
+            -- Pastatai (id 1–50)
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Vilnius%2C_St_Anne_and_St_Francis.jpg' WHERE id = 1;  -- Šv. Onos bažnyčia
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/c/c1/Vilnius_University_Great_Courtyard_1%2C_Vilnius%2C_Lithuania_-_Diliff.jpg' WHERE id = 2;  -- Šv. Jonų bažnyčia
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/6/63/Kaunas_Jazz_%40_Traku_pilis_by_Augustas_Didzgalvis.jpg' WHERE id = 3;  -- Trakų salos pilis
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/2/26/Kaunas_Castle_in_Kaunas%2C_Lithuania.jpg' WHERE id = 4;  -- Kauno pilis
+            UPDATE buildings SET image_url = 'https://architekturalietuvoje.lt/wp-content/uploads/2019/10/architektura-lietuvoje-67-1.jpg' WHERE id = 5;  -- Vytauto Didžiojo bažnyčia
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Valdovu_by_Augustas_Didzgalvis.jpg' WHERE id = 6;  -- Valdovų rūmai
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Wilno_Radziwi%C5%82%C5%82_Palace_Januszowski_2025.jpg' WHERE id = 7;  -- Radvilų rūmai
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/2/2b/Perk%C5%ABno_namas_-_panoramio.jpg' WHERE id = 8;  -- Perkūno namas
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Wilno_Palace_Sapieha_2025.jpg' WHERE id = 9;  -- Sapiegų rūmai
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/f/f5/Lithuania_Bir%C5%BCe_Radziwi%C5%82%C5%82_Castle.jpg' WHERE id = 10; -- Biržų pilis
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/7/77/Pazaislis_by_Augustas_Didzgalvis.jpg' WHERE id = 11; -- Pažaislio vienuolynas
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/4/4b/Petro_Povilo_by_Augustas_Didzgalvis.jpg' WHERE id = 12; -- Šv. Petro ir Povilo bažnyčia
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Vilnius_%C5%A0v._Kazimiero_Ba%C5%BEnycia_Fassade_06.jpg' WHERE id = 13; -- Šv. Kazimiero bažnyčia
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/0/03/Image-Vilnius_Lithuania_Slushko_Palace_front.jpg' WHERE id = 14; -- Sluškų rūmai
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/0/0b/Tytuvenai%2C_2007-04-21.jpg?utm_source=commons.wikimedia.org' WHERE id = 15; -- Tytuvėnų vienuolynas
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/0/09/Vilnius_Cathedral_Exterior_2%2C_Vilnius%2C_Lithuania_-_Diliff.jpg' WHERE id = 16; -- Vilniaus arkikatedra
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/e/e3/Vilniaus_Rotuse_by_Augustas_Didzgalvis.jpg' WHERE id = 17; -- Vilniaus rotušė
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/8/89/Lithuania_Vilnius_Verkiai_palace.jpg' WHERE id = 18; -- Verkių rūmai
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/1/18/Vilnius_presidential_palace.jpg' WHERE id = 19; -- Prezidentūra
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Kaunas_Rathaus_2.JPG' WHERE id = 20; -- Kauno rotušė
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Karo_muziejus_by_Augustas_Didzgalvis.jpg' WHERE id = 21; -- Vytauto Didžiojo karo muziejus
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/d/d5/Klaipeda_teatr_1.jpg' WHERE id = 22; -- Klaipėdos dramos teatras
+            UPDATE buildings SET image_url = 'https://www.opera.lt/data/public/uploads/2025/03/lnobtrumai_241017_fotodeimantaskucinskas.jpg' WHERE id = 23; -- Opera ir baletas
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/8/88/Cathedral_of_Saints_Peter_and_Paul_in_%C5%A0iauliai%2C_Lithuania_in_2018.jpg' WHERE id = 24; -- Šiaulių katedra
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/3/30/Ti%C5%A1kevi%C4%8Diai_Palace_at_dusk%2C_Palanga%2C_Lithuania_-_Diliff.jpg' WHERE id = 25; -- Palangos Tiškevičių rūmai
+            UPDATE buildings SET image_url = 'https://images.delfi.lt/media-api-image-cropper/v1/0d7bfab0-7dcd-11ed-b757-7dece7cc14cd.jpg' WHERE id = 26; -- Europa Royale Kaunas
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/4/40/Kauno_Vienybes_aikste_by_Augustas_Didzgalvis.jpg' WHERE id = 27; -- Vienybės aikštė
+            UPDATE buildings SET image_url = 'https://atminimas.azuolynobiblioteka.lt/wp-content/uploads/2022/09/Aleksoto-g.-10_2019-scaled-e1664017812186.jpg' WHERE id = 28; -- Vaižganto namas
+            UPDATE buildings SET image_url = 'https://www.statybunaujienos.lt/images/public/Daugiabutis%20Baltupiuose_%C5%BEaidim%C5%B3%20aik%C5%A1tel%C4%97_vertikali%20Lithomes%20vizualizacija.jpg' WHERE id = 29; -- Vilniaus moderno daugiabutis
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-30/800/600' WHERE id = 30; -- Klaipėdos jūrininkų namai
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/3/3d/2020%2C_Kaunas._Centrinis_pa%C5%A1tas.JPG' WHERE id = 31; -- Kauno centrinis paštas
+            UPDATE buildings SET image_url = 'https://upload.wikimedia.org/wikipedia/commons/2/2b/Kinas_Romuva.JPG' WHERE id = 32; -- Romuva
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-33/800/600' WHERE id = 33; -- Prisikėlimo bazilika
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-34/800/600' WHERE id = 34; -- Karininkų ramovė
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-35/800/600' WHERE id = 35; -- Pienocentras
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-36/800/600' WHERE id = 36; -- Koncertų ir sporto rūmai
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-37/800/600' WHERE id = 37; -- Nacionalinė biblioteka
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-38/800/600' WHERE id = 38; -- IX fortas
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-39/800/600' WHERE id = 39; -- VU bibliotekos priestatas
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-40/800/600' WHERE id = 40; -- Saulės sistema
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-41/800/600' WHERE id = 41; -- Europos bokštas
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-42/800/600' WHERE id = 42; -- Vilniaus savivaldybė
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-43/800/600' WHERE id = 43; -- Akropolis Kaunas
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-44/800/600' WHERE id = 44; -- Forum Palace
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-45/800/600' WHERE id = 45; -- Klaipėdos verslo centras
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-46/800/600' WHERE id = 46; -- MO muziejus
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-47/800/600' WHERE id = 47; -- Nacionalinė dailės galerija
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-48/800/600' WHERE id = 48; -- Mokslo sala
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-49/800/600' WHERE id = 49; -- KU jūrinių tyrimų centras
+            UPDATE buildings SET image_url = 'https://picsum.photos/seed/arch-building-50/800/600' WHERE id = 50; -- Swedbank
+        </sql>
+    </changeSet>
+</databaseChangeLog>

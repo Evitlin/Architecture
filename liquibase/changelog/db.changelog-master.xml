@@ -15,4 +15,5 @@
     <include file="changes/009-add-comment-rating.xml" relativeToChangelogFile="true"/>
     <include file="changes/010-add-style-image-url.xml" relativeToChangelogFile="true"/>
     <include file="changes/011-localize-seed-data-lt.xml" relativeToChangelogFile="true"/>
+    <include file="changes/012-update-image-urls.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>
