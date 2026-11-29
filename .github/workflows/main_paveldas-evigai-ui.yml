@@ -22,9 +22,12 @@ jobs:
 
       - name: npm install and build (UI only)
         working-directory: Architecture.UI
+        env:
+          VITE_API_URL: https://paveldas-evigai-api-b6drcdd5ftabewdr.belgiumcentral-01.azurewebsites.net
         run: |
           npm ci
           npm run build
+          cp azure-static-package.json dist/package.json
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
