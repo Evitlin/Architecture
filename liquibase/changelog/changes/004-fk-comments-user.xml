@@ -5,6 +5,24 @@
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 <changeSet id="004-fk-comments-user" author="evigai">
+    <preConditions onFail="MARK_RAN">
+        <sqlCheck expectedResult="0">
+            SELECT COUNT(*) FROM information_schema.table_constraints
+            WHERE table_schema = DATABASE()
+              AND table_name = 'comments'
+              AND constraint_name = 'fk_comments_user'
+              AND constraint_type = 'FOREIGN KEY'
+        </sqlCheck>
+    </preConditions>
+    <sql>
+        UPDATE comments
+        SET user_id = (SELECT id FROM users WHERE username = 'user1' LIMIT 1)
+        WHERE user_id IS NULL OR user_id = 0;
+    </sql>
+    <addNotNullConstraint
+        tableName="comments"
+        columnName="user_id"
+        columnDataType="INT"/>
     <addForeignKeyConstraint
         baseTableName="comments"
         baseColumnNames="user_id"

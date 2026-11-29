@@ -280,10 +280,10 @@ export function AdminPage() {
                       <button
                         type="button"
                         className="btn btn--sm btn--danger"
-                        onClick={() =>
+                        onClick={() => {
                           setDeleteError(null);
-                          setConfirmDelete({ type: 'styles', id: s.id, label: s.name })
-                        }
+                          setConfirmDelete({ type: 'styles', id: s.id, label: s.name });
+                        }}
                       >
                         Trinti
                       </button>
@@ -330,10 +330,10 @@ export function AdminPage() {
                       <button
                         type="button"
                         className="btn btn--sm btn--danger"
-                        onClick={() =>
+                        onClick={() => {
                           setDeleteError(null);
-                          setConfirmDelete({ type: 'buildings', id: b.id, label: b.name })
-                        }
+                          setConfirmDelete({ type: 'buildings', id: b.id, label: b.name });
+                        }}
                       >
                         Trinti
                       </button>
@@ -464,10 +464,10 @@ export function AdminPage() {
                     <button
                       type="button"
                       className="btn btn--sm btn--danger"
-                      onClick={() =>
+                      onClick={() => {
                         setDeleteError(null);
-                        setConfirmDelete({ type: 'users', id: u.id, label: u.username })
-                      }
+                        setConfirmDelete({ type: 'users', id: u.id, label: u.username });
+                      }}
                     >
                       Trinti
                     </button>

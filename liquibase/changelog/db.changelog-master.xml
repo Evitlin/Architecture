@@ -8,10 +8,11 @@
     <include file="changes/001-create-tables.xml" relativeToChangelogFile="true"/>
     <include file="changes/002-seed-data.xml" relativeToChangelogFile="true"/>
     <include file="changes/003-create-users.xml" relativeToChangelogFile="true"/>
-    <include file="changes/004-fk-comments-user.xml" relativeToChangelogFile="true"/>
     <include file="changes/005-seed-users.xml" relativeToChangelogFile="true"/>
+    <include file="changes/004-fk-comments-user.xml" relativeToChangelogFile="true"/>
     <include file="changes/006-create-refresh-tokens.xml" relativeToChangelogFile="true"/>
     <include file="changes/007-add-building-image-url.xml" relativeToChangelogFile="true"/>
     <include file="changes/009-add-comment-rating.xml" relativeToChangelogFile="true"/>
     <include file="changes/010-add-style-image-url.xml" relativeToChangelogFile="true"/>
+    <include file="changes/011-localize-seed-data-lt.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

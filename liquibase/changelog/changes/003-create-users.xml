@@ -5,6 +5,11 @@
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
     <changeSet id="003-create-users" author="evigai">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="users"/>
+            </not>
+        </preConditions>
         <createTable tableName="users"> 
             <column name="id" type="INT" autoIncrement="true">
                 <constraints primaryKey="true" nullable="false"/>
@@ -21,14 +26,8 @@
         </createTable>
         <addColumn tableName="comments">
             <column name="user_id" type="INT">
-                <constraints nullable="false"/>
+                <constraints nullable="true"/>
             </column>
         </addColumn>
-        <addForeignKeyConstraint
-            baseTableName="comments"
-            baseColumnNames="user_id"
-            referencedTableName="users"
-            referencedColumnNames="id"
-            constraintName="fk_comments_user"/>
     </changeSet>
 </databaseChangeLog>

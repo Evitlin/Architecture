@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="011-localize-seed-data-lt" author="evigai">
+        <sql>
+            UPDATE architectural_styles
+            SET
+                name = CASE id
+                    WHEN 1 THEN 'Gotika'
+                    WHEN 2 THEN 'Renesansas'
+                    WHEN 3 THEN 'Barokas'
+                    WHEN 4 THEN 'Klasicizmas'
+                    WHEN 5 THEN 'Istorizmas'
+                    WHEN 6 THEN 'Modernas'
+                    WHEN 7 THEN 'Modernizmas'
+                    WHEN 8 THEN 'Brutalizmas'
+                    WHEN 9 THEN 'Postmodernizmas'
+                    WHEN 10 THEN 'Šiuolaikinė architektūra'
+                    ELSE name
+                END,
+                description = CASE id
+                    WHEN 1 THEN 'Viduramžių architektūros kryptis, išsiskirianti smailiomis arkomis, aukštais skliautais ir vertikaliu siluetu.'
+                    WHEN 2 THEN 'Europos kultūrinio atgimimo laikotarpio architektūra, remiama simetrija, proporcija ir antikinėmis formomis.'
+                    WHEN 3 THEN 'Puiki, dinamiška ir dekoratyvi architektūra, kurioje pabrėžiamas erdvės dramatizmas ir šviesos kontrastai.'
+                    WHEN 4 THEN 'Antikos idealais paremta kryptis: aiški kompozicija, saikinga puošyba, kolonados ir trikampiai frontonai.'
+                    WHEN 5 THEN 'XIX a. kryptis, kurioje laisvai interpretuojamos ankstesnių epochų formos ir dekoratyviniai motyvai.'
+                    WHEN 6 THEN 'XIX a. pab. ir XX a. pr. kryptis su augaliniais motyvais, lenktomis linijomis ir išraiškingomis fasadų detalėmis.'
+                    WHEN 7 THEN 'XX a. kryptis, akcentuojanti funkciją, racionalų planavimą ir naujų medžiagų – gelžbetonio, stiklo, plieno – naudojimą.'
+                    WHEN 8 THEN 'Monumentali architektūra, paremta atvirai rodomomis konstrukcijomis ir masyviomis betono formomis.'
+                    WHEN 9 THEN 'Kryptis, kritikuojanti griežtą modernizmą ir grąžinanti istorines nuorodas, spalvą bei žaismę.'
+                    WHEN 10 THEN 'Dabartinė kryptis, jungianti tvarumo principus, technologijas, kontekstualumą ir žmogaus mastelio paieškas.'
+                    ELSE description
+                END
+            WHERE id BETWEEN 1 AND 10;
+
+            UPDATE buildings
+            SET
+                name = CASE id
+                    WHEN 1 THEN 'Šv. Onos bažnyčia'
+                    WHEN 2 THEN 'Šv. Jonų bažnyčia'
+                    WHEN 3 THEN 'Trakų salos pilis'
+                    WHEN 4 THEN 'Kauno pilis'
+                    WHEN 5 THEN 'Vytauto Didžiojo bažnyčia'
+                    WHEN 6 THEN 'Lietuvos Didžiosios Kunigaikštystės valdovų rūmai'
+                    WHEN 7 THEN 'Radvilų rūmai'
+                    WHEN 8 THEN 'Perkūno namas'
+                    WHEN 9 THEN 'Sapiegų rūmai'
+                    WHEN 10 THEN 'Biržų pilis'
+                    WHEN 11 THEN 'Pažaislio vienuolynas'
+                    WHEN 12 THEN 'Šv. apaštalų Petro ir Povilo bažnyčia'
+                    WHEN 13 THEN 'Šv. Kazimiero bažnyčia'
+                    WHEN 14 THEN 'Sluškų rūmai'
+                    WHEN 15 THEN 'Tytuvėnų vienuolyno ansamblis'
+                    WHEN 16 THEN 'Vilniaus arkikatedra bazilika'
+                    WHEN 17 THEN 'Vilniaus rotušė'
+                    WHEN 18 THEN 'Verkių rūmai'
+                    WHEN 19 THEN 'Prezidentūra'
+                    WHEN 20 THEN 'Kauno rotušė'
+                    WHEN 21 THEN 'Vytauto Didžiojo karo muziejus'
+                    WHEN 22 THEN 'Klaipėdos dramos teatras'
+                    WHEN 23 THEN 'Lietuvos nacionalinis operos ir baleto teatras'
+                    WHEN 24 THEN 'Šiaulių Šv. apaštalų Petro ir Pauliaus katedra'
+                    WHEN 25 THEN 'Palangos Tiškevičių rūmai'
+                    WHEN 26 THEN 'Viešbutis Europa Royale Kaunas'
+                    WHEN 27 THEN 'Vienybės aikštės užstatymo ansamblis'
+                    WHEN 28 THEN 'Juozo Tumo-Vaižganto namas'
+                    WHEN 29 THEN 'Vilniaus moderno daugiabutis'
+                    WHEN 30 THEN 'Klaipėdos jūrininkų namai'
+                    WHEN 31 THEN 'Kauno centrinis paštas'
+                    WHEN 32 THEN 'Kino teatras Romuva'
+                    WHEN 33 THEN 'Kristaus Prisikėlimo bazilika'
+                    WHEN 34 THEN 'Karininkų ramovė'
+                    WHEN 35 THEN 'Pienocentro rūmai'
+                    WHEN 36 THEN 'Vilniaus koncertų ir sporto rūmai'
+                    WHEN 37 THEN 'Lietuvos nacionalinė Martyno Mažvydo biblioteka'
+                    WHEN 38 THEN 'IX forto memorialinis muziejus'
+                    WHEN 39 THEN 'Vilniaus universiteto bibliotekos priestatas'
+                    WHEN 40 THEN 'Gyvenamasis blokas „Saulės sistema“'
+                    WHEN 41 THEN 'Europos bokšto aikštės kompleksas'
+                    WHEN 42 THEN 'Vilniaus miesto savivaldybės pastatas'
+                    WHEN 43 THEN 'Akropolis Kaunas'
+                    WHEN 44 THEN 'Forum Palace'
+                    WHEN 45 THEN 'Klaipėdos verslo centras'
+                    WHEN 46 THEN 'MO muziejus'
+                    WHEN 47 THEN 'Nacionalinė dailės galerija'
+                    WHEN 48 THEN 'Mokslo ir inovacijų centras „Mokslo sala“'
+                    WHEN 49 THEN 'Klaipėdos universiteto Jūrinių tyrimų centras'
+                    WHEN 50 THEN 'Swedbank centrinė būstinė'
+                    ELSE name
+                END,
+                description = CASE id
+                    WHEN 1 THEN 'Viena žymiausių Vilniaus gotikos šventovių, garsėjanti išraiškingu raudonų plytų fasadu. Pastatas laikomas vėlyvosios gotikos meistrystės pavyzdžiu ir dažnai minimas kaip miesto simbolis.'
+                    WHEN 2 THEN 'Istorinė Vilniaus universiteto aplinkoje esanti bažnyčia, per kelis amžius keitusi architektūrinį pavidalą. Gotikinis branduolys čia susijungia su vėlesniais baroko sluoksniais.'
+                    WHEN 3 THEN 'Ant Galvės ežero salos stovinti pilis, atkurta kaip svarbus Lietuvos didžiųjų kunigaikščių rezidencinis ir gynybinis objektas. Kompleksas pasižymi gotikinei mūrinei architektūrai būdinga kompozicija.'
+                    WHEN 4 THEN 'Vienas seniausių Kauno gynybinių statinių Nemuno ir Neries santakoje. Išlikę mūrai leidžia matyti ankstyvosios gotikinės pilies struktūrą ir miesto gynybinę reikšmę.'
+                    WHEN 5 THEN 'Senamiestyje prie Nemuno stovinti bažnyčia, siejama su Lietuvos Didžiosios Kunigaikštystės laikotarpio urbanistine raida. Jos tūriuose atsispindi gotikos sakralinei architektūrai būdingas vertikalumas.'
+                    WHEN 6 THEN 'Atkurti valdovų rūmai Katedros aikštėje reprezentuoja Lietuvos valstybingumo tradiciją ir renesanso rezidencinės architektūros įtaką. Šiandien tai muziejus su reprezentacinėmis ir edukacinėmis erdvėmis.'
+                    WHEN 7 THEN 'Rūmų ansamblis Vilniaus centre, susijęs su viena įtakingiausių LDK giminių. Pastatas svarbus kaip ankstyvųjų reprezentacinių rūmų tipologijos pavyzdys mieste.'
+                    WHEN 8 THEN 'Kauno senamiesčio prekybinis namas, jungiantis vėlyvosios gotikos ir ankstyvojo renesanso bruožus. Fasadų plastika ir dekoro detalės liudija miesto pirklių kultūros klestėjimą.'
+                    WHEN 9 THEN 'Istoriniai rūmai Antakalnyje, kurių planinė struktūra siejama su renesansine rezidencine tradicija. Vėlesniais laikotarpiais pastatas adaptuotas naujoms funkcijoms, tačiau išlaikė reprezentacinį charakterį.'
+                    WHEN 10 THEN 'Bastioninė pilis, atspindinti renesanso karo inžinerijos principus ir gynybinės architektūros modernėjimą. Objektas svarbus Lietuvos fortifikacinio paveldo kontekste.'
+                    WHEN 11 THEN 'Vienas brandžiausių Lietuvos baroko ansamblių, išsidėstęs ant Kauno marių šlaito. Vienuolyno bažnyčia ir aplinkiniai korpusai kuria vientisą sakralinį kraštovaizdį.'
+                    WHEN 12 THEN 'Vilniaus baroko šedevras, ypač vertinamas dėl gausios vidaus stiuko kompozicijos. Interjero ikonografija ir erdvinis ritmas laikomi išskirtiniais Lietuvos sakralinio meno pavyzdžiais.'
+                    WHEN 13 THEN 'Ankstyvojo baroko bažnyčia senamiestyje, žinoma dėl savito kupolo silueto su karūna. Pastatas ženklina Lietuvos ir jėzuitiškos architektūros tradicijų susiliejimą.'
+                    WHEN 14 THEN 'Neries pakrantėje esantys rūmai, reprezentuojantys miesto didikų gyvenimo kultūrą. Pastato kompozicija ir mastelis svarbūs barokinio Vilniaus urbanistiniame audinyje.'
+                    WHEN 15 THEN 'Piligriminis vienuolyno kompleksas Žemaitijoje, kuriame susilieja sakralinė funkcija ir barokinė erdvinė dramaturgija. Ansamblis reikšmingas ir religinio turizmo maršrutuose.'
+                    WHEN 16 THEN 'Pagrindinė Lietuvos katalikų šventovė su aiškia klasicistine fasado kompozicija. Monumentalus portikas ir santūri plastika suformavo vieną atpažįstamiausių sostinės viešųjų erdvių akcentų.'
+                    WHEN 17 THEN 'Reprezentacinis miesto savivaldos pastatas, atkurtas klasicizmo stilistika. Rotušė veikia kaip svarbus senamiesčio kultūrinio gyvenimo centras.'
+                    WHEN 18 THEN 'Istorinis rūmų kompleksas su išraiškinga klasicistine kompozicija ir vaizdu į Neries slėnį. Objektas reikšmingas kaip Vilniaus priemiesčių dvarinės kultūros liudijimas.'
+                    WHEN 19 THEN 'Buvę didikų rūmai, šiandien atliekantys Lietuvos Respublikos Prezidento rezidencijos funkciją. Pastato reprezentacinė klasicistinė išraiška pabrėžia valstybės institucijos statusą.'
+                    WHEN 20 THEN 'Kauno rotušė, neretai vadinama „Balta gulbe“, yra svarbus miesto reprezentacinės architektūros objektas. Jos tūrinė kompozicija išryškėja istorinėje Rotušės aikštės perspektyvoje.'
+                    WHEN 21 THEN 'Muziejinis kompleksas Kaune, susijęs su valstybingumo istorijos reprezentacija. Architektūroje juntami istorizmo ir tarpukario monumentalių viešųjų pastatų principai.'
+                    WHEN 22 THEN 'Vienas seniausių profesionalaus teatro pastatų Lietuvoje, formavęs Klaipėdos kultūrinį identitetą. Istorinė architektūra dera su aktyvia šiuolaikine scenos meno programa.'
+                    WHEN 23 THEN 'Nacionalinės reikšmės scenos menų institucija su reprezentacine urbanistine padėtimi sostinėje. Pastatas svarbus kaip didelės apimties kultūrinės infrastruktūros pavyzdys.'
+                    WHEN 24 THEN 'Miesto panoramoje dominuojanti šventovė, kurioje matomi istorizmo ir neogotikos elementai. Katedra yra svarbus Šiaulių religinio ir visuomeninio gyvenimo centras.'
+                    WHEN 25 THEN 'Tiškevičių giminės rūmai, dabar veikiantys kaip Gintaro muziejus, yra vienas reikšmingiausių Lietuvos kurortinės architektūros objektų. Pastatą papildo vertingas parkas.'
+                    WHEN 26 THEN 'Ankstyvojo XX a. miesto pastatas su moderno epochai būdingais dekoratyviniais motyvais. Pastato fasaduose atsiskleidžia perėjimas nuo istorizmo prie modernesnės stilistikos.'
+                    WHEN 27 THEN 'Vienybės aikštės prieigų užstatymas atspindi Kauno miesto modernėjimą XX a. pradžioje. Ansamblis vertingas kaip vientisas skirtingų laikotarpių fasadų kontekstas.'
+                    WHEN 28 THEN 'Istorinis gyvenamasis namas su subtiliomis moderno detalėmis ir urbanistiškai svarbia padėtimi senamiesčio prieigose. Objektas siejamas su žymiomis tarpukario asmenybėmis.'
+                    WHEN 29 THEN 'Sostinės daugiabutis, kuriame išryškėja augalinio ornamento ir lenktų linijų kompozicija. Tokie pastatai liudija Vilniaus centro urbanistinės kultūros kaitą XX a. pradžioje.'
+                    WHEN 30 THEN 'Klaipėdos miesto pastatas su ankstyvojo XX a. dekoratyvine plastika, atspindinčia uostamiesčio architektūros įvairovę. Objektas svarbus kaip lokalaus moderno sluoksnio dalis.'
+                    WHEN 31 THEN 'Ryškus Kauno tarpukario modernizmo objektas, išsiskiriantis racionaliu planu ir reprezentacine funkcija. Pastatas laikomas vienu svarbiausių Laisvės alėjos architektūrinių akcentų.'
+                    WHEN 32 THEN 'Istorinis kino teatras, išlaikęs tarpukario modernizmo dvasią ir kultūrinę funkciją. Objektas svarbus tiek architektūros paveldui, tiek miesto kino kultūros atminčiai.'
+                    WHEN 33 THEN 'Monumentali modernistinė bažnyčia ant Žaliakalnio šlaito, tapusi ryškiu Kauno panoramos ženklu. Statinys jungia sakralinę paskirtį ir tarpukario valstybės reprezentacinę idėją.'
+                    WHEN 34 THEN 'Tarpukario viešasis pastatas, skirtas karininkijos kultūriniam gyvenimui ir reprezentacijai. Architektūroje dera modernistinė kompozicija ir iškilmingi interjero sprendiniai.'
+                    WHEN 35 THEN 'Funkcionalistinės dvasios administracinis pastatas, atspindintis tarpukario kooperacijos ekonominį augimą. Švarios formos ir logiškas planavimas būdingi modernizmo principams.'
+                    WHEN 36 THEN 'Didelės apimties vėlyvojo modernizmo kompleksas iš monolitinio betono, ilgą laiką tarnavęs sporto ir koncertų renginiams. Pastatas laikomas vienu ryškiausių brutalizmo ženklų Lietuvoje.'
+                    WHEN 37 THEN 'Monumentalus visuomeninis pastatas su masyviomis formomis ir aiškia konstrukcine išraiška. Biblioteka atlieka ne tik kultūrinę, bet ir simbolinę valstybės atminties saugojimo funkciją.'
+                    WHEN 38 THEN 'Memorialinės architektūros kompleksas, kuriame brutalistinės formos naudojamos emocinei įtampai ir istorinei atminčiai perteikti. Objektas svarbus Holokausto ir okupacijų istorijos refleksijai.'
+                    WHEN 39 THEN 'Vėlyvojo sovietmečio priestatas, kontrastuojantis su istoriniu universiteto ansambliu. Pastatas atspindi laikmečio požiūrį į šiuolaikinės funkcijos integravimą istoriniame audinyje.'
+                    WHEN 40 THEN 'Tipinis vėlyvojo sovietmečio daugiabutis su prefabrikuotų konstrukcijų logika ir masyviu siluetu. Objektas reprezentuoja to meto gyvenamosios architektūros standartizaciją.'
+                    WHEN 41 THEN 'Komercinis aukštybinių ir viešųjų erdvių kompleksas, žymintis šiuolaikinio dešiniojo Neries kranto urbanistinę plėtrą. Kompozicijoje juntami postmodernistiniai mastelio ir tūrių žaidimai.'
+                    WHEN 42 THEN 'Savivaldybės administracinis pastatas, atspindintis miesto valdymo funkcijų koncentraciją naujajame centre. Architektūroje derinama reprezentacija, viešumas ir verslo rajono estetika.'
+                    WHEN 43 THEN 'Didelės apimties prekybos centras, tapęs reikšmingu XXI a. pradžios miesto komercinės architektūros pavyzdžiu. Pastatas sujungia prekybos, laisvalaikio ir transporto srautus.'
+                    WHEN 44 THEN 'Verslo ir renginių centras, kuriame postmodernistinė kompozicija derinama su daugiafunkciu naudojimu. Objektas prisidėjo prie naujojo miesto centro formavimo.'
+                    WHEN 45 THEN 'Klaipėdos komercinis biurų pastatas, iliustruojantis pereinamojo laikotarpio miestų verslo architektūrą. Jame matyti vėlyvojo XX a. pabaigos formų ir medžiagiškumo paieškos.'
+                    WHEN 46 THEN 'Šiuolaikinis muziejus Vilniaus centre, skirtas moderniam ir šiuolaikiniam Lietuvos menui. Pastatas žinomas dėl aiškios tūrinės kompozicijos ir viešos miesto erdvės integracijos.'
+                    WHEN 47 THEN 'Nacionalinė galerija su erdvėmis nuolatinėms ir laikinoms parodoms, svarbi Lietuvos dailės pristatymui. Pastato architektūra orientuota į lankytojo judėjimo aiškumą ir ekspozicinį lankstumą.'
+                    WHEN 48 THEN 'Naujas mokslo populiarinimo centras Nemuno saloje, kuriame derinami edukaciniai, ekspoziciniai ir viešieji scenarijai. Architektūra akcentuoja tvarumą ir atvirumą miestui.'
+                    WHEN 49 THEN 'Šiuolaikinis universiteto mokslinių tyrimų pastatas, orientuotas į jūrines ir aplinkosaugos studijas. Stiklo ir metalo fasadai pabrėžia technologinį objekto charakterį.'
+                    WHEN 50 THEN 'Šiuolaikinė biurų aukštybinė, tapusi vienu ryškiausių dešiniojo Neries kranto silueto elementų. Pastatas reprezentuoja tarptautinę komercinės architektūros kryptį Vilniuje.'
+                    ELSE description
+                END
+            WHERE id BETWEEN 1 AND 50;
+
+            UPDATE comments
+            SET content = CASE id
+                WHEN 1 THEN 'Fasado plytų raštas gyvai atrodo dar įspūdingiau nei nuotraukose.'
+                WHEN 2 THEN 'Viena fotogeniškiausių Vilniaus bažnyčių, ypač vakare.'
+                WHEN 3 THEN 'Aplink ežerą atsiveria nuostabūs pilies vaizdai, ypač ramiu oru.'
+                WHEN 4 THEN 'Ekspozicijos aiškiai paaiškina valdovų rūmų ir renesanso laikotarpio kontekstą.'
+                WHEN 5 THEN 'Labai rami vieta – ansamblis ir bažnyčios interjeras palieka didelį įspūdį.'
+                WHEN 6 THEN 'Verta derinti su pasivaikščiojimu aplink Kauno marias.'
+                WHEN 7 THEN 'Stiuko dekoras interjere tikrai unikalus Lietuvos mastu.'
+                WHEN 8 THEN 'Klasicistinis portikas atrodo ypač didingai vakarėjant.'
+                WHEN 9 THEN 'Muziejaus sodelis ir aplinka labai tinkami ilgesniam apsilankymui.'
+                WHEN 10 THEN 'Labai gražiai sutvarkytas istorinis teatro fasadas senamiestyje.'
+                WHEN 11 THEN 'Jei pakeli akis aukščiau pirmo aukšto, matosi subtilios moderno detalės.'
+                WHEN 12 THEN 'Puikus Kauno tarpukario modernizmo pavyzdys.'
+                WHEN 13 THEN 'Iki šiol vienas jaukiausių kino teatrų Lietuvoje.'
+                WHEN 14 THEN 'Balta bazilikos masė ant kalno atrodo labai įtaigiai.'
+                WHEN 15 THEN 'Žalias betonas ir mastelis – tikra brutalizmo atmosfera.'
+                WHEN 16 THEN 'Memorialinė architektūra labai stipriai veikia emociškai.'
+                WHEN 17 THEN 'Libeskindo idėja netikėtai gerai dera su senojo miesto masteliu.'
+                WHEN 18 THEN 'Labai kokybiškos parodos ir gera muziejaus infrastruktūra.'
+                WHEN 19 THEN 'Naujas, aiškios architektūros miesto akcentas Nemuno saloje.'
+                WHEN 20 THEN 'Švarios stiklo formos ir puikūs vaizdai į upės krantinę.'
+                ELSE content
+            END
+            WHERE id BETWEEN 1 AND 20;
+        </sql>
+    </changeSet>
+</databaseChangeLog>
